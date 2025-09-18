@@ -174,6 +174,11 @@ void NasSm::receiveEstablishmentAccept(const nas::PduSessionEstablishmentAccept 
     statusUpdate->pduSession = pduSession;
     m_base->appTask->push(std::move(statusUpdate));
 
+    std::chrono::high_resolution_clock::time_point STOP_TIME = std::chrono::high_resolution_clock::now();
+    std::chrono::duration<double> DIFF_TIME = std::chrono::duration_cast<std::chrono::nanoseconds>(STOP_TIME-TLS_Measure_START_TIME);
+
+    m_logger->err("Time: [%f]", DIFF_TIME.count());
+
     m_logger->info("PDU Session establishment is successful PSI[%d]", pduSession->psi);
 }
 

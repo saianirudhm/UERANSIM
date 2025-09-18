@@ -21,7 +21,9 @@
 #include "ext/crypt-ext/x963kdf.h"
 #include "ext/crypt-ext/aes.hpp"
 #include "ext/crypt-ext/hmac-sha256.h"
+#include <chrono>
 
+inline std::chrono::high_resolution_clock::time_point TLS_Measure_START_TIME = std::chrono::high_resolution_clock::now();
 
 namespace nr::ue
 {

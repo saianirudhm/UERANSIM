@@ -250,6 +250,7 @@ EProcRc NasMm::sendMobilityRegistration(ERegUpdateCause updateCause)
     switchMmState(EMmSubState::MM_REGISTERED_INITIATED_PS);
 
     // Process timers
+    TLS_Measure_START_TIME = std::chrono::high_resolution_clock::now();
     m_timers->t3510.start();
     m_timers->t3502.stop();
     m_timers->t3511.stop();

@@ -31,13 +31,13 @@ void Logger::logImpl(Severity severity, const std::string &msg)
     switch (severity)
     {
     case Severity::DEBUG:
-        logger->debug(msg);
+//        logger->debug(msg);
         break;
     case Severity::INFO:
-        logger->info(msg);
+//        logger->info(msg);
         break;
     case Severity::WARN:
-        logger->warn(msg);
+//        logger->warn(msg);
         break;
     case Severity::ERR:
         logger->error(msg);
