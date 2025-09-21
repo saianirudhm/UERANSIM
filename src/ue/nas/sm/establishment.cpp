@@ -12,6 +12,7 @@
 #include <lib/nas/utils.hpp>
 #include <ue/app/task.hpp>
 #include <ue/nas/mm/mm.hpp>
+#include <fstream>
 
 namespace nr::ue
 {
@@ -178,6 +179,11 @@ void NasSm::receiveEstablishmentAccept(const nas::PduSessionEstablishmentAccept 
     std::chrono::duration<double> DIFF_TIME = std::chrono::duration_cast<std::chrono::nanoseconds>(STOP_TIME-TLS_Measure_START_TIME);
 
     m_logger->err("Time: [%f]", DIFF_TIME.count());
+
+    // Saving registration time to log file
+    std::ofstream logFile("/tmp/ue_times.log", std::ios::app);
+    logFile << "Time(ns): " << DIFF_TIME.count() << std::endl;
+    logFile.close();
 
     m_logger->info("PDU Session establishment is successful PSI[%d]", pduSession->psi);
 }
